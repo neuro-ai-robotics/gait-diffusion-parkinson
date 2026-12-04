@@ -3,12 +3,16 @@
 Two-stage latent diffusion for full-body gait generation conditioned on UPDRS
 gait severity (0 = Normal, 1 = Mild, 2 = Moderate, 3 = Severe).
 
+![Gait diffusion conditioned on Parkinson severity](gait-diffusion-condition-parkinson.png)
+
 The pipeline takes CARE-PD SMPL sequences, converts them to the HumanML3D
 263-dimension representation, compresses them with a 1D convolutional VAE into
 a clinically-structured latent space, trains a Diffusion Transformer (DiT) to
 denoise severity-conditioned latents, and generates full-body gait sequences.
 Generation is conditioned on the UPDRS class via AdaLN-Zero + classifier-free
 guidance, with an auxiliary range-of-motion (ROM) loss on the decoded output.
+
+![Gait diffusion architecture](gait-diffusion-condition-architecture.png)
 
 ## Repository layout
 
